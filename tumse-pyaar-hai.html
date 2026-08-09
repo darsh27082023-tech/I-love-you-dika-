@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>तुमसे प्यार है</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Hind:wght@300;400;500;600&family=Cormorant+Garamond:ital@1&display=swap');
+
+  :root {
+    --ink: #3d2b2b;
+    --paper: #fdf5f1;
+    --rose: #b3564a;
+    --rose-soft: #d98a7c;
+    --gold: #c9a15a;
+    --line: #ecd9d0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Hind', sans-serif;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  .petal {
+    position: fixed;
+    top: -5%;
+    pointer-events: none;
+    z-index: 1;
+    color: var(--rose-soft);
+    opacity: 0.55;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(112vh) rotate(360deg); }
+  }
+
+  section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8vh 8vw;
+    position: relative;
+  }
+
+  /* Hero */
+  .hero-mark {
+    font-size: 1.6rem;
+    color: var(--gold);
+    opacity: 0;
+    animation: rise 1s ease forwards;
+    margin-bottom: 1.4rem;
+  }
+
+  h1 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 9vw, 5.2rem);
+    line-height: 1.25;
+    color: var(--rose);
+    opacity: 0;
+    animation: rise 1.1s ease 0.25s forwards;
+  }
+
+  .hero-sub {
+    margin-top: 1.6rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--ink);
+    opacity: 0;
+    animation: rise 1.1s ease 0.5s forwards;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 6vh;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    opacity: 0;
+    animation: rise 1s ease 1.1s forwards, bob 2.4s ease-in-out 2s infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* Stanza sections */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .stanza-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 1.6rem;
+    letter-spacing: 0.05em;
+  }
+
+  .stanza {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(1.35rem, 3.6vw, 1.9rem);
+    line-height: 2.1;
+    color: var(--ink);
+    max-width: 640px;
+  }
+
+  .stanza .emoji {
+    font-size: 1.1rem;
+  }
+
+  .divider {
+    width: 1px;
+    height: 70px;
+    background: linear-gradient(var(--line), transparent);
+    margin: 3rem auto 0;
+  }
+
+  /* Final section */
+  .final h2 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 6.5vw, 3.6rem);
+    color: var(--rose);
+    margin-bottom: 1.6rem;
+    line-height: 1.4;
+  }
+
+  .final .stanza {
+    margin-bottom: 2.2rem;
+  }
+
+  .heart-btn {
+    margin-top: 1rem;
+    padding: 1rem 2.8rem;
+    background: var(--rose);
+    color: var(--paper);
+    border: none;
+    border-radius: 999px;
+    font-family: 'Hind', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 24px rgba(179, 86, 74, 0.28);
+  }
+
+  .heart-btn:hover {
+    background: var(--rose-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(179, 86, 74, 0.38);
+  }
+
+  .heart-btn:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 3px;
+  }
+
+  .response {
+    margin-top: 1.8rem;
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    min-height: 1.6em;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+  }
+  .response.show { opacity: 1; }
+
+  footer {
+    padding: 3rem 0 2.4rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--line);
+  }
+</style>
+</head>
+<body>
+
+<div id="petals"></div>
+
+<section>
+  <p class="hero-mark">❤</p>
+  <h1>तुमसे प्यार है</h1>
+  <p class="hero-sub">ये बात सिर्फ़ कहनी नहीं, हर दिन अपने दिल से निभानी है</p>
+  <p class="scroll-cue">नीचे स्क्रॉल करो ↓</p>
+</section>
+
+<section>
+  <div class="reveal">
+    <p class="stanza-number">एक</p>
+    <p class="stanza">
+      मेरी ज़िंदगी में तुम हो,<br>
+      तो किसी और चीज़ की चाह नहीं,<br>
+      तुम्हारी मुस्कान से बढ़कर<br>
+      मेरे लिए कोई खुशी नहीं। <span class="emoji">🥺❤️</span>
+    </p>
+    <div class="divider"></div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <p class="stanza-number">दो</p>
+    <p class="stanza">
+      मैं तुमसे कुछ पाने के लिए नहीं,<br>
+      बस तुम्हारे साथ रहने के लिए प्यार करता हूँ।<br>
+      चाहे हालात कितने भी बदल जाएँ,<br>
+      मैं तुम्हारा हाथ कभी छोड़ना नहीं चाहता। <span class="emoji">🤝❤️</span>
+    </p>
+    <div class="divider"></div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <p class="stanza-number">तीन</p>
+    <p class="stanza">
+      तुम मेरी ज़िंदगी का वो हिस्सा हो,<br>
+      जिसे मैं कभी खोना नहीं चाहता।<br>
+      लड़ाइयाँ होंगी, गलतियाँ होंगी,<br>
+      पर तुम्हें छोड़कर जाना कभी नहीं चाहता।
+    </p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="reveal">
+    <h2>बस इतना याद रखना…</h2>
+    <p class="stanza">
+      मुझे तुमसे प्यार है, आज भी, कल भी,<br>
+      और जब तक मेरी साँसें हैं, तब तक भी। <span class="emoji">❤️🥹</span>
+    </p>
+    <button class="heart-btn" onclick="respond()">मेरा दिल तुम्हारा है</button>
+    <p class="response" id="response"></p>
+  </div>
+  <footer>हमेशा तुम्हारा</footer>
+</section>
+
+<script>
+  const petalContainer = document.getElementById('petals');
+  const chars = ['❤', '♡', '❀'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = chars[Math.floor(Math.random() * chars.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.fontSize = (0.9 + Math.random() * 1) + 'rem';
+    p.style.animationDuration = (8 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    petalContainer.appendChild(p);
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.2 });
+  reveals.forEach(el => observer.observe(el));
+
+  const messages = ["मैं भी तुम्हारा इंतज़ार कर रहा था 🥹❤️", "हमेशा के लिए, तुम्हारा। ❤️"];
+  let clicked = false;
+  function respond() {
+    const el = document.getElementById('response');
+    el.textContent = messages[clicked ? 1 : 0];
+    el.classList.add('show');
+    clicked = true;
+  }
+</script>
+
+</body>
+</html>
